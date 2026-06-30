@@ -8,6 +8,8 @@
   &nbsp;
   <img src="https://img.shields.io/badge/Pinia-State-c9a86a?style=for-the-badge&logo=vue.js&logoColor=black"/>
   &nbsp;
+  <img src="https://img.shields.io/badge/Tested%20with-Vitest-6E9F18?style=for-the-badge&logo=vitest&logoColor=white"/>
+  &nbsp;
   <img src="https://img.shields.io/badge/Static-Deployable-0a0a0a?style=for-the-badge"/>
 </p>
 
@@ -45,6 +47,7 @@
 - **Nuxt 4** (static generation / `nuxt generate`) · **Vue 3** · **TypeScript**
 - **Pinia** for cart & wishlist state (with manual `localStorage` persistence)
 - **Tailwind CSS v4** (CSS-first theme tokens) · **@nuxt/fonts** (self-hosted Playfair Display + Inter)
+- **Vitest** unit tests covering the cart, wishlist, and `money()` formatting logic
 - No backend — checkout and reviews are simulated client-side
 
 ## 🚀 Run Locally
@@ -53,6 +56,17 @@
 npm install
 npm run dev        # → http://localhost:3000
 ```
+
+## 🧪 Tests
+
+Core logic is covered by **[Vitest](https://vitest.dev)** unit tests — the cart and wishlist Pinia stores, plus the price formatter.
+
+```bash
+npm test           # run the suite once
+npm run test:watch # re-run on change
+```
+
+**16 tests** across the cart store (add, merge variants, subtotal, quantity clamping, remove, clear), the wishlist store, and the `money()` helper.
 
 ## 📦 Build (static)
 
